@@ -1,6 +1,4 @@
 import { useRef } from 'react'
-import arrowPrev from '../assets/icons/arrow-prev.svg'
-import arrowNext from '../assets/icons/arrow-next.svg'
 
 const stops = [0, 10.4, 25.4]
 
@@ -31,7 +29,9 @@ export default function MotionCarousel() {
   return (
     <div className="motion-carousel">
       <button className="motion-carousel-arrow" type="button" aria-label="Предыдущий фрагмент" onClick={() => jump(-1)}>
-        <img src={arrowPrev} alt="" width={44} height={44} />
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m15 5-7 7 7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
 
       <div className="motion-carousel-video">
@@ -49,7 +49,9 @@ export default function MotionCarousel() {
       </div>
 
       <button className="motion-carousel-arrow" type="button" aria-label="Следующий фрагмент" onClick={() => jump(1)}>
-        <img src={arrowNext} alt="" width={44} height={44} />
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
     </div>
   )

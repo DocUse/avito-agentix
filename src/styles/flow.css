@@ -382,7 +382,7 @@
 
 .motion-carousel {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
   gap: clamp(12px, 2vw, 24px);
   align-items: center;
   max-width: 1120px;
@@ -407,12 +407,13 @@
 .motion-carousel-arrow {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: 1px solid #e8eaec;
   border-radius: 50%;
   background: #fff;
+  color: #292522;
   cursor: pointer;
   transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 }
@@ -421,11 +422,6 @@
   border-color: #c9ced3;
   background: #f7f8f9;
   transform: scale(1.03);
-}
-
-.motion-carousel-arrow img {
-  width: 44px;
-  height: 44px;
 }
 
 /* Agents tweaks */
@@ -536,9 +532,9 @@
     right: 8px;
   }
 
-  .motion-carousel-arrow img {
-    width: 36px;
-    height: 36px;
+  .motion-carousel-arrow svg {
+    width: 20px;
+    height: 20px;
   }
 
   .ready-modal {
