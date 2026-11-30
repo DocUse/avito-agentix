@@ -1,5 +1,4 @@
-import Demo from './Demo'
-import MotionTeaser from './MotionTeaser'
+import MotionCarousel from './MotionCarousel'
 
 export default function HowItWorks() {
   return (
@@ -9,13 +8,7 @@ export default function HowItWorks() {
           Как работает ИИ-агент
         </h2>
 
-        <Demo />
-        <MotionTeaser />
-
-        <p className="how-caption" data-reveal>
-          Поставьте задачу в Telegram: например, разместить объявление, изучить статистику или разобраться в причине
-          отклонения. Агент выполняет доступные действия и возвращает результат.
-        </p>
+        <MotionCarousel />
       </div>
     </section>
   )

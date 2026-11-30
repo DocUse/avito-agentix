@@ -6,4 +6,4 @@ dist
 .vscode
 
 # Local motion sources; published copy lives in public/motion
-motion/
+/motion/
