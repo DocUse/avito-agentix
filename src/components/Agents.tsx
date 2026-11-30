@@ -34,7 +34,7 @@ export default function Agents() {
               Выберите категорию Авито и расскажите, что хотите делегировать. Соберём решение после оценки ваших
               задач.
             </p>
-            <p className="agent-price">15 000 ₽</p>
+            <p className="agent-price">от 15 000 ₽</p>
             <a
               className="btn btn-secondary"
               href={telegramLink('Здравствуйте! Хочу собрать агента Agentix под свои задачи.')}

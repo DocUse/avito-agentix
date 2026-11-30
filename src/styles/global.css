@@ -165,6 +165,7 @@ h4 {
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .section-title--center {
@@ -1144,7 +1145,7 @@ h4 {
 }
 
 .report-copy {
-  max-width: 460px;
+  max-width: 540px;
   padding-block: clamp(8px, 2vw, 24px);
 }
 
@@ -1157,16 +1158,11 @@ h4 {
 }
 
 .report-note {
-  display: flex;
-  align-items: center;
   max-width: 390px;
-  min-height: 160px;
-  margin-top: 38px;
-  padding: 20px 22px;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 12px 36px rgba(31, 31, 46, 0.07);
-  color: var(--ink);
+  margin-top: 36px;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid #d8d2c6;
+  color: var(--muted);
   font-size: 13.5px;
   line-height: 1.5;
 }
@@ -1191,11 +1187,35 @@ h4 {
   box-shadow: 0 18px 50px rgba(31, 31, 46, 0.08);
 }
 
+.report-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .report-card-head h3 {
   margin: 0;
   font-size: 27px;
   font-weight: 500;
   letter-spacing: -0.02em;
+}
+
+.report-card-head p {
+  margin: 4px 0 0;
+  color: #6b6f73;
+  font-size: 12.5px;
+}
+
+.report-card-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eaf6ff;
+  color: var(--blue);
 }
 
 .report-message {
@@ -1277,31 +1297,9 @@ h4 {
 }
 
 .delegate-art img {
-  max-height: 100%;
+  width: 160px;
+  height: 100px;
   object-fit: contain;
-}
-
-.delegate-art--publish img {
-  width: 137px;
-  height: 91px;
-}
-
-.delegate-art--analytics img {
-  width: 116px;
-  height: 81px;
-  object-fit: cover;
-}
-
-.delegate-art--errors img {
-  width: 152px;
-  height: 91px;
-  object-fit: cover;
-}
-
-.delegate-art--support img {
-  width: 162px;
-  height: 87px;
-  object-fit: cover;
 }
 
 .delegate-item h3 {
@@ -1330,11 +1328,12 @@ h4 {
 }
 
 .manual-card {
-  display: flex;
-  align-items: center;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 16px;
+  align-items: start;
   min-height: 190px;
-  padding: 26px 28px;
+  padding: 24px 26px;
   border: 1px solid #f1f2f3;
   border-radius: 18px;
   background: #fff;
@@ -1353,14 +1352,15 @@ h4 {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 40px;
-  color: #c9ced3;
+  width: 40px;
+  height: 40px;
+  color: #6f757b;
 }
 
 .manual-copy {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -1368,14 +1368,14 @@ h4 {
   margin: 0;
   font-size: 17px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 22px;
 }
 
 .manual-copy p {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 21px;
 }
 
 /* Agents */
@@ -1436,11 +1436,13 @@ h4 {
 }
 
 .agent-card .btn-secondary {
-  background: #e9ecef;
+  background: #fff;
+  border: 1px solid #7e868d;
+  box-shadow: 0 1px 2px rgba(31, 31, 64, 0.06);
 }
 
 .agent-card .btn-secondary:hover {
-  background: #dfe3e6;
+  background: #f7f8f9;
 }
 
 /* FAQ */
@@ -1594,18 +1596,23 @@ h4 {
 .footer-note {
   max-width: 620px;
   margin: 8px 0 0;
-  color: #787878;
-  font-size: 11.5px;
+  color: #5f5f5c;
+  font-size: 12.5px;
+  line-height: 1.5;
 }
 
 .footer-links {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 2px;
   transition: color 0.2s ease;
 }
 
@@ -1620,8 +1627,8 @@ h4 {
   margin-top: 26px;
   padding-top: 18px;
   border-top: 1px solid #ececea;
-  color: #8a8a86;
-  font-size: 11px;
+  color: #6b6b68;
+  font-size: 12px;
 }
 
 /* Scroll reveal */
@@ -1867,6 +1874,11 @@ section[id],
     grid-template-columns: 1fr;
   }
 
+  .manual-card {
+    min-height: 0;
+    padding: 22px;
+    gap: 14px;
+  }
 
   .faq-question {
     padding: 18px 0;
@@ -1915,8 +1927,13 @@ section[id],
   }
 
   .delegate-art {
-    height: 120px;
-    margin-bottom: 12px;
+    height: 132px;
+    margin-bottom: 14px;
+  }
+
+  .delegate-art img {
+    width: min(100%, 200px);
+    height: auto;
   }
 
   .agents-sub {

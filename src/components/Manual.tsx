@@ -1,20 +1,20 @@
-import { IconGear, IconList, IconRuble } from './Icons'
+import { IconBook, IconCabinet, IconReports } from './Icons'
 
 const items = [
   {
     title: 'Проверять кабинет',
     text: 'Вручную отслеживать статусы объявлений и искать изменения по проектам.',
-    icon: <IconList width={38} height={33} />,
+    icon: <IconCabinet width={32} height={32} />,
   },
   {
     title: 'Собирать отчёты',
     text: 'Переносить показатели из кабинета и составлять сводки вручную.',
-    icon: <IconRuble width={20} height={25} />,
+    icon: <IconReports width={32} height={32} />,
   },
   {
     title: 'Искать ответы в справочнике',
     text: 'Самостоятельно разбирать причины ошибок и искать подходящие инструкции.',
-    icon: <IconGear width={38} height={38} />,
+    icon: <IconBook width={32} height={32} />,
   },
 ]
 
