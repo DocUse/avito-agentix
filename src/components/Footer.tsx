@@ -8,7 +8,11 @@ export default function Footer() {
           <p className="footer-brand">
             Agentix <span aria-hidden="true">•</span> ИИ-помощник для Avito
           </p>
-          <p className="footer-note">Agentix — независимый проект, не является официальным сервисом Авито.</p>
+          <p className="footer-note">
+            Aigent — независимый сервис автоматизации работы на Авито.
+            <br />
+            Сервис не является официальным продуктом Авито и не аффилирован с компанией.
+          </p>
         </div>
         <div className="footer-links">
           <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">

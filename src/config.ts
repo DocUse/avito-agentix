@@ -3,7 +3,7 @@
  * Telegram-ссылка используется во всех CTA-кнопках сайта.
  */
 export const SITE = {
-  name: 'Avito Aigent',
+  name: 'Aigent',
   telegramUrl: 'https://t.me/avito_agentix',
   email: 'skeepowski@gmail.com',
 } as const

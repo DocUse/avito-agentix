@@ -15,17 +15,16 @@ export default function Agents() {
           <article className="agent-card" id="ready-agent" data-reveal>
             <h3>Готовый агент</h3>
             <p>
-              Набор типовых сценариев для повседневных задач авитолога. Подойдёт, если нужные действия уже входят в
-              сборку.
+              Набор типовых сценариев для повседневных задач. Подойдёт, если нужные действия уже входят в сборку.
             </p>
-            <p className="agent-price">15 000 ₽ · тестовая цена</p>
+            <p className="agent-price">15 000 ₽</p>
             <a
               className="btn btn-primary"
-              href={telegramLink('Здравствуйте! Хочу обсудить готового агента Agentix.')}
+              href={telegramLink('Здравствуйте! Хочу выбрать готового агента Agentix.')}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Обсудить готового агента
+              Выбрать готового агента
             </a>
           </article>
 
@@ -35,7 +34,7 @@ export default function Agents() {
               Выберите категорию Авито и расскажите, что хотите делегировать. Соберём решение после оценки ваших
               задач.
             </p>
-            <p className="agent-price">Стоимость после оценки задач</p>
+            <p className="agent-price">15 000 ₽</p>
             <a
               className="btn btn-secondary"
               href={telegramLink('Здравствуйте! Хочу собрать агента Agentix под свои задачи.')}

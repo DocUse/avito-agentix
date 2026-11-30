@@ -1,6 +1,7 @@
-import analytics from '../assets/images/analytics.webp'
+import analytics from '../assets/images/analytics-robot.webp'
+import errors from '../assets/images/errors-robot.webp'
 import publishing from '../assets/images/publishing.webp'
-import { IconErrors, IconSupport } from './Icons'
+import support from '../assets/images/support-robot.webp'
 
 const items = [
   {
@@ -39,7 +40,7 @@ const items = [
       </>
     ),
     text: 'Находить причины и варианты решения.',
-    art: <IconErrors />,
+    art: <img src={errors} alt="" width={700} height={467} loading="lazy" decoding="async" />,
     artClass: 'delegate-art--errors',
   },
   {
@@ -52,7 +53,7 @@ const items = [
       </>
     ),
     text: 'Готовить обращения и разбирать ответы.',
-    art: <IconSupport />,
+    art: <img src={support} alt="" width={700} height={467} loading="lazy" decoding="async" />,
     artClass: 'delegate-art--support',
   },
 ]

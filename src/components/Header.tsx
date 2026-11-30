@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import logoMark from '../assets/icons/logo-mark.svg'
+import aigentMark from '../assets/images/aigent-mark.webp'
 import navProfile from '../assets/icons/nav-profile.svg'
 import navHeart from '../assets/icons/nav-heart.svg'
 import navBell from '../assets/icons/nav-bell.svg'
@@ -58,17 +58,18 @@ export default function Header() {
   return (
     <header id="top" className="site-header">
       <div className="utility-bar">
-        <div className="container utility-inner">
+        <div className="header-container utility-inner">
           <nav className="utility-links" aria-label="Сервисы Авито">
             {utilityLinks.map((link) => (
               <a key={link.label} className="utility-link" href={link.href}>
                 {link.icon && (
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" strokeWidth="1.7" />
                     <path
-                      d="M4 21V8.5L12 3l8 5.5V21h-5.5v-6h-5v6H4Z"
+                      d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12h18"
                       stroke="currentColor"
                       strokeWidth="1.7"
-                      strokeLinejoin="round"
+                      strokeLinecap="round"
                     />
                   </svg>
                 )}
@@ -83,7 +84,7 @@ export default function Header() {
               + Разместить объявление
             </a>
             <a className="utility-action utility-action--with-icon" href="https://www.avito.ru/profile">
-              <svg width="14" height="16" viewBox="0 0 14 16" fill="none" aria-hidden="true">
+              <svg width="13" height="18" viewBox="0 0 14 16" fill="none" aria-hidden="true">
                 <rect x="1" y="1" width="9" height="14" rx="1.6" stroke="currentColor" strokeWidth="1.4" />
                 <path d="M3.5 4.5h4M3.5 7h4M3.5 9.5h2.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
               </svg>
@@ -91,14 +92,14 @@ export default function Header() {
             </a>
             <div className="utility-icons">
               <a className="utility-icon" href="https://www.avito.ru/favorites" aria-label="Избранное">
-                <img src={navHeart} alt="" width={16} height={15} />
+                <img src={navHeart} alt="" width={24} height={22} />
               </a>
               <a
                 className="utility-icon utility-icon--badge"
                 href="https://www.avito.ru/notifications"
                 aria-label="Уведомления: 4 новых"
               >
-                <img src={navBell} alt="" width={18} height={16} />
+                <img src={navBell} alt="" width={26} height={23} />
                 <span className="badge badge--dot">4</span>
               </a>
               <a
@@ -106,15 +107,15 @@ export default function Header() {
                 href="https://www.avito.ru/messages"
                 aria-label="Сообщения: 99+ новых"
               >
-                <img src={navChat} alt="" width={23} height={16} />
+                <img src={navChat} alt="" width={34} height={24} />
                 <span className="badge badge--wide">99+</span>
               </a>
               <a className="utility-icon utility-icon--badge" href="https://www.avito.ru/cart" aria-label="Корзина">
-                <img src={navCart} alt="" width={19} height={20} />
-                <img className="cart-dot" src={navCartDot} alt="" width={5} height={5} />
+                <img src={navCart} alt="" width={28} height={29} />
+                <img className="cart-dot" src={navCartDot} alt="" width={7} height={7} />
               </a>
               <a className="utility-icon utility-icon--profile" href="https://www.avito.ru/profile" aria-label="Профиль">
-                <img src={navProfile} alt="" width={30} height={26} />
+                <img src={navProfile} alt="" width={38} height={34} />
               </a>
             </div>
           </div>
@@ -122,10 +123,10 @@ export default function Header() {
       </div>
 
       <div className={`main-bar${scrolled ? ' is-scrolled' : ''}`}>
-        <div className="container main-inner">
-          <a className="logo" href="#top" aria-label="Avito Aigent — на главную">
-            <img src={logoMark} alt="" width={28} height={26} />
-            <span>Avito Aigent</span>
+        <div className="header-container main-inner">
+          <a className="logo" href="#top" aria-label="Aigent — на главную">
+            <img src={aigentMark} alt="" width={34} height={29} />
+            <span>Aigent</span>
           </a>
 
           <nav className="main-nav" aria-label="Основная навигация">
@@ -135,10 +136,6 @@ export default function Header() {
               </a>
             ))}
           </nav>
-
-          <a className="main-nav-cta" href="#pricing">
-            Ранний доступ
-          </a>
 
           <button
             className={`menu-toggle${menuOpen ? ' is-open' : ''}`}

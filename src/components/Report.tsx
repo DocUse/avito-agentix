@@ -1,5 +1,4 @@
 import { telegramLink } from '../config'
-import { TelegramIcon } from './Icons'
 
 export default function Report() {
   return (
@@ -15,8 +14,7 @@ export default function Report() {
           </p>
 
           <div className="report-note">
-            Это пример будущего отчёта. Состав сценариев зависит от выбранной сборки и будет уточнён по итогам
-            пилота.
+            Это пример будущего отчёта. Состав сценариев зависит от выбранной сборки.
           </div>
 
           <a
@@ -32,13 +30,7 @@ export default function Report() {
         <div className="report-visual" data-reveal>
           <div className="report-card">
             <div className="report-card-head">
-              <div>
-                <h3>Agentix</h3>
-                <p>Пример отчёта • Telegram</p>
-              </div>
-              <span className="report-card-icon" aria-hidden="true">
-                <TelegramIcon width={22} height={22} />
-              </span>
+              <h3>Agentix</h3>
             </div>
 
             <div className="report-message">

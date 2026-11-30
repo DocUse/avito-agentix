@@ -4,12 +4,12 @@ const items = [
   {
     title: 'Проверять кабинет',
     text: 'Вручную отслеживать статусы объявлений и искать изменения по проектам.',
-    icon: <IconList width={40} height={33} />,
+    icon: <IconList width={38} height={33} />,
   },
   {
     title: 'Собирать отчёты',
     text: 'Переносить показатели из кабинета и составлять сводки вручную.',
-    icon: <IconRuble width={30} height={38} />,
+    icon: <IconRuble width={20} height={25} />,
   },
   {
     title: 'Искать ответы в справочнике',
@@ -29,13 +29,13 @@ export default function Manual() {
         <div className="manual-grid">
           {items.map((item) => (
             <article className="manual-card" key={item.title} data-reveal>
-              <div className="manual-head">
-                <span className="manual-icon" aria-hidden="true">
-                  {item.icon}
-                </span>
+              <span className="manual-icon" aria-hidden="true">
+                {item.icon}
+              </span>
+              <div className="manual-copy">
                 <h3>{item.title}</h3>
+                <p>{item.text}</p>
               </div>
-              <p>{item.text}</p>
             </article>
           ))}
         </div>
