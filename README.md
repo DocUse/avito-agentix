@@ -33,8 +33,9 @@ npm run preview
 
 ## Деплой
 
-- Живой сайт: https://docuse-avito-agentix-6f09.twc1.net/
+- Живой сайт: https://avi-aigent.ru/
 - TimeWeb Cloud: приложение `Avito Agentix`, проект `Avito Agentix`
+- Основной домен: `https://avi-aigent.ru/` (технический домен TimeWeb остаётся резервным)
 - Сборка: `npm ci && npm run build`, каталог `/dist`
 - Каждый пуш в `main` запускает авто-деплой через GitHub-интеграцию TimeWeb.
 - CI: `.github/workflows/ci.yml` проверяет сборку на GitHub Actions.

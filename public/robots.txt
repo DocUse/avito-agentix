@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://docuse-avito-agentix-6f09.twc1.net/sitemap.xml
+Sitemap: https://avi-aigent.ru/sitemap.xml
