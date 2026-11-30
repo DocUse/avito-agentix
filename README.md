@@ -1,4 +1,4 @@
-# Aigent — лендинг Agentix
+# AIgent – лендинг AI-агента для Авито
 
 Одностраничный сайт AI-агента для Авито. Свёрстан по макету Figma, адаптирован под мобильные устройства.
 
@@ -25,16 +25,18 @@ npm run preview
 
 ## Что где править
 
-- `src/config.ts` — Telegram-ссылка и e-mail для всех CTA. **Перед публикацией замените `telegramUrl` на реальный контакт.**
-- `src/components/FAQ.tsx` — тексты вопросов и ответов.
-- `src/components/Agents.tsx` — тарифы и условия.
-- `src/styles/global.css` — токены, типографика, адаптив.
-- `src/assets/` — изображения и иконки из макета.
+- `src/config.ts` – Telegram-ссылка и e-mail для всех CTA. **Перед публикацией замените `telegramUrl` на реальный контакт.**
+- `src/components/FAQ.tsx` – тексты вопросов и ответов.
+- `src/components/Agents.tsx` – карточки выбора агента и модальное окно готового агента.
+- `src/styles/global.css` – токены, типографика, адаптив.
+- `src/styles/flow.css` – страницы «Собрать агента под себя», модальные окна и моушен.
+- `public/motion/publication/` – моушен-демонстрация.
+- `src/assets/` – изображения и иконки из макета.
 
 ## Деплой
 
 - Живой сайт: https://avi-aigent.ru/
-- TimeWeb Cloud: приложение `Avito Agentix`, проект `Avito Agentix`
+- TimeWeb Cloud: приложение `Avito AIgent`, проект `Avito AIgent`
 - Основной домен: `https://avi-aigent.ru/` (технический домен TimeWeb остаётся резервным)
 - Сборка: `npm ci && npm run build`, каталог `/dist`
 - Каждый пуш в `main` запускает авто-деплой через GitHub-интеграцию TimeWeb.

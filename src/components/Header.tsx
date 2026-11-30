@@ -30,7 +30,12 @@ const utilityLinks = [
   { label: '#яПомогаю', href: 'https://www.avito.ru/avito-care' },
 ]
 
-export default function Header() {
+type HeaderProps = {
+  homeHref?: string
+  pricingHref?: string
+}
+
+export default function Header({ homeHref = '#top', pricingHref = '#pricing' }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -127,9 +132,9 @@ export default function Header() {
 
       <div className={`main-bar${scrolled ? ' is-scrolled' : ''}`}>
         <div className="header-container main-inner">
-          <a className="logo" href="#top" aria-label="Aigent — на главную">
+          <a className="logo" href={homeHref} aria-label="AIgent – на главную">
             <img src={aigentMark} alt="" width={37} height={32} />
-            <span>Aigent</span>
+            <span>AIgent</span>
           </a>
 
           <nav className="main-nav" aria-label="Основная навигация">
@@ -163,11 +168,11 @@ export default function Header() {
                 {link.label}
               </a>
             ))}
-            <a href="#pricing" onClick={() => setMenuOpen(false)}>
+            <a href={pricingHref} onClick={() => setMenuOpen(false)}>
               Ранний доступ
             </a>
           </nav>
-          <a className="btn btn-primary mobile-menu-cta" href="#pricing" onClick={() => setMenuOpen(false)}>
+          <a className="btn btn-primary mobile-menu-cta" href={pricingHref} onClick={() => setMenuOpen(false)}>
             Выбрать готового агента
           </a>
           <a className="mobile-menu-secondary" href="https://www.avito.ru/additem" onClick={() => setMenuOpen(false)}>

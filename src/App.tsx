@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
 import HowItWorks from './components/HowItWorks'
@@ -8,11 +8,47 @@ import Delegate from './components/Delegate'
 import Manual from './components/Manual'
 import Agents from './components/Agents'
 import FAQ from './components/FAQ'
-import FinalCta from './components/FinalCta'
 import Footer from './components/Footer'
+import BuildCategory from './components/BuildCategory'
+import BuildForm from './components/BuildForm'
+import { parseRoute, type Route } from './lib/router'
+
+function Landing() {
+  return (
+    <>
+      <Header />
+      <main id="main">
+        <Hero />
+        <HowItWorks />
+        <Tasks />
+        <Report />
+        <Delegate />
+        <Manual />
+        <Agents />
+        <FAQ />
+      </main>
+      <Footer />
+    </>
+  )
+}
 
 export default function App() {
+  const [route, setRoute] = useState<Route>(() => parseRoute())
+
   useEffect(() => {
+    const onHashChange = () => {
+      if (!window.location.hash.startsWith('#/')) return
+      setRoute(parseRoute())
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+
     const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -34,26 +70,23 @@ export default function App() {
 
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
-  }, [])
+  }, [route.name])
+
+  if (route.name === 'build') {
+    return <BuildCategory initialCategory={route.category} />
+  }
+
+  if (route.name === 'build-form') {
+    if (!route.category || !route.sub) return <BuildCategory />
+    return <BuildForm category={route.category} sub={route.sub} />
+  }
 
   return (
     <>
       <a className="skip-link" href="#main">
         Перейти к содержанию
       </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <HowItWorks />
-        <Tasks />
-        <Report />
-        <Delegate />
-        <Manual />
-        <Agents />
-        <FAQ />
-        <FinalCta />
-      </main>
-      <Footer />
+      <Landing />
     </>
   )
 }

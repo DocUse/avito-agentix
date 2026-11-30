@@ -6,10 +6,10 @@ export default function Tasks() {
       <div className="container tasks-inner">
         <div className="tasks-copy" data-reveal>
           <h2 id="tasks-title" className="section-title">
-            Не просто советует — выполняет задачи
+            Не просто советует – выполняет задачи
           </h2>
           <p>
-            Agentix задуман как помощник, который не просто даёт рекомендации, а выполняет действия в браузере по
+            AIgent задуман как помощник, который не просто даёт рекомендации, а выполняет действия в браузере по
             готовым или индивидуальным сценариям.
           </p>
         </div>

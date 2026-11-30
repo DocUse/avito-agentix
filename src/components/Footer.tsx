@@ -6,10 +6,10 @@ export default function Footer() {
       <div className="container footer-inner">
         <div>
           <p className="footer-brand">
-            Aigent <span aria-hidden="true">•</span> AI-агент Agentix для Avito
+            AIgent <span aria-hidden="true">•</span> AI-агент для Avito
           </p>
           <p className="footer-note">
-            Aigent — независимый сервис автоматизации работы на Авито.
+            AIgent – независимый сервис автоматизации работы на Авито.
             <br />
             Сервис не является официальным продуктом Авито и не аффилирован с компанией.
           </p>
@@ -23,7 +23,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Aigent</span>
+        <span>© {new Date().getFullYear()} AIgent</span>
       </div>
     </footer>
   )

@@ -1,4 +1,5 @@
 import Demo from './Demo'
+import MotionTeaser from './MotionTeaser'
 
 export default function HowItWorks() {
   return (
@@ -9,6 +10,7 @@ export default function HowItWorks() {
         </h2>
 
         <Demo />
+        <MotionTeaser />
 
         <p className="how-caption" data-reveal>
           Поставьте задачу в Telegram: например, разместить объявление, изучить статистику или разобраться в причине

@@ -1,4 +1,3 @@
-import { telegramLink } from '../config'
 import { TelegramIcon } from './Icons'
 
 export default function Report() {
@@ -11,28 +10,19 @@ export default function Report() {
           </h2>
           <p className="report-lead">
             Получайте сводки по объявлениям, отслеживайте показатели и узнавайте об ошибках прямо в Telegram. Всё
-            важное по проекту — в одном сообщении.
+            важное по проекту – в одном сообщении.
           </p>
 
           <div className="report-note">
             Это пример будущего отчёта. Состав сценариев зависит от выбранной сборки.
           </div>
-
-          <a
-            className="btn btn-primary report-btn"
-            href={telegramLink('Здравствуйте! Хочу получать отчёты Agentix в Telegram.')}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Написать в Telegram
-          </a>
         </div>
 
         <div className="report-visual" data-reveal>
           <div className="report-card">
             <div className="report-card-head">
               <div>
-                <h3>Agentix</h3>
+                <h3>AIgent</h3>
                 <p>Пример отчёта · Telegram</p>
               </div>
               <span className="report-card-icon" aria-hidden="true">

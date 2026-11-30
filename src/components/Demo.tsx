@@ -71,7 +71,7 @@ export default function Demo() {
                     </svg>
                   </span>
                   <span className="chat-title">
-                    <strong>Agentix</strong>
+                    <strong>AIgent</strong>
                     <span>бот · онлайн</span>
                   </span>
                   <svg className="chat-send" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">

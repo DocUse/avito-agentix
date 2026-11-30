@@ -1167,13 +1167,6 @@ h4 {
   line-height: 1.5;
 }
 
-.report-btn {
-  min-height: 52px;
-  margin-top: 28px;
-  padding-inline: 26px;
-  font-size: 14.5px;
-}
-
 .report-visual {
   display: flex;
   justify-content: center;
@@ -1419,14 +1412,6 @@ h4 {
   color: #35383b;
   font-size: 15.5px;
   line-height: 1.5;
-}
-
-.agent-card .agent-price {
-  margin-top: auto;
-  padding-top: 24px;
-  color: var(--ink-strong);
-  font-size: 15px;
-  font-weight: 500;
 }
 
 .agent-card .btn {
@@ -1943,10 +1928,6 @@ section[id],
   .agent-card {
     min-height: 0;
     padding: 26px;
-  }
-
-  .agent-price {
-    padding-top: 22px;
   }
 
   .report-card {

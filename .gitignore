@@ -4,3 +4,6 @@ dist
 *.local
 .idea
 .vscode
+
+# Local motion sources; published copy lives in public/motion
+motion/
