@@ -1,0 +1,59 @@
+import { useEffect } from 'react'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import HowItWorks from './components/HowItWorks'
+import Tasks from './components/Tasks'
+import Report from './components/Report'
+import Delegate from './components/Delegate'
+import Manual from './components/Manual'
+import Agents from './components/Agents'
+import FAQ from './components/FAQ'
+import FinalCta from './components/FinalCta'
+import Footer from './components/Footer'
+
+export default function App() {
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    )
+
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Перейти к содержанию
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <HowItWorks />
+        <Tasks />
+        <Report />
+        <Delegate />
+        <Manual />
+        <Agents />
+        <FAQ />
+        <FinalCta />
+      </main>
+      <Footer />
+    </>
+  )
+}
