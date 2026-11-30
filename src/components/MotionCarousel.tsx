@@ -39,8 +39,8 @@ export default function MotionCarousel() {
           ref={videoRef}
           controls
           playsInline
-          preload="metadata"
-          poster="/motion/publication/poster.png"
+          preload="none"
+          poster="/motion/publication/poster.webp"
           onTimeUpdate={syncIndex}
           onSeeked={syncIndex}
         >
