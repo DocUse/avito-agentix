@@ -33,7 +33,13 @@ npm run preview
 
 ## Деплой
 
-Репозиторий подключён к TimeWeb Cloud (Apps, static frontend). Каждый пуш в `main` запускает сборку и деплой.
+- Живой сайт: https://docuse-avito-agentix-6f09.twc1.net/
+- TimeWeb Cloud: приложение `Avito Agentix`, проект `Avito Agentix`
+- Сборка: `npm ci && npm run build`, каталог `/dist`
+- Каждый пуш в `main` запускает авто-деплой через GitHub-интеграцию TimeWeb.
+- CI: `.github/workflows/ci.yml` проверяет сборку на GitHub Actions.
+
+> Технический домен TimeWeb можно заменить на собственный в настройках приложения. После смены домена обновите canonical/OG-URL и `public/sitemap.xml`.
 
 - Build command: `npm ci && npm run build`
 - Index dir: `/dist`
