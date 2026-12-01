@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ReadyAgentModal from './ReadyAgentModal'
+import { reachGoal } from '../lib/metrica'
 
 export default function Agents() {
   const [readyOpen, setReadyOpen] = useState(false)
@@ -25,7 +26,7 @@ export default function Agents() {
             <button
               className="btn btn-primary"
               type="button"
-              onClick={() => setReadyOpen(true)}
+              onClick={() => { reachGoal('ready_agent_open'); setReadyOpen(true) }}
             >
               Выбрать готового агента
             </button>

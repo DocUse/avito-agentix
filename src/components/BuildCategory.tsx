@@ -3,6 +3,7 @@ import Header from './Header'
 import FlowLegal from './FlowLegal'
 import { categories } from '../data/categories'
 import { buildFormHash } from '../lib/router'
+import { reachGoal } from '../lib/metrica'
 
 type Props = {
   initialCategory?: string
@@ -20,6 +21,7 @@ export default function BuildCategory({ initialCategory }: Props) {
   const [selected, setSelected] = useState<string | undefined>(initialCategory)
 
   useEffect(() => {
+    reachGoal('custom_agent_start')
     const previousTitle = document.title
     document.title = 'Собрать агента под себя – AIgent'
     return () => {

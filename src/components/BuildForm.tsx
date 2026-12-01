@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import aigentMark from '../assets/images/aigent-mark.webp'
 import { telegramLink } from '../config'
 import { buildHash } from '../lib/router'
+import { reachGoal } from '../lib/metrica'
 
 type Props = {
   category: string
@@ -53,6 +54,7 @@ export default function BuildForm({ category, sub }: Props) {
       `Мой Telegram: ${handle}`,
     ].join('\n')
 
+    reachGoal('custom_agent_submit')
     window.open(telegramLink(message), '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }

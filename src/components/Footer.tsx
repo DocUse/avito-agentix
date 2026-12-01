@@ -1,4 +1,5 @@
 import { SITE } from '../config'
+import { reachGoal } from '../lib/metrica'
 
 export default function Footer() {
   return (
@@ -15,7 +16,7 @@ export default function Footer() {
           </p>
         </div>
         <div className="footer-links">
-          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">
+          <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" onClick={() => reachGoal('telegram_click')}>
             Telegram
           </a>
           <a href={`mailto:${SITE.email}`}>Почта</a>

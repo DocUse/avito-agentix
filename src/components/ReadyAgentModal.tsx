@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { telegramLink } from '../config'
+import { reachGoal } from '../lib/metrica'
 
 type Props = {
   open: boolean
@@ -47,6 +48,7 @@ export default function ReadyAgentModal({ open, onClose }: Props) {
 
     const normalized = handle.startsWith('@') ? handle : `@${handle}`
     const message = `Здравствуйте! Хочу подключить готового агента AIgent.\nМой Telegram: ${normalized}`
+    reachGoal('ready_agent_submit')
     window.open(telegramLink(message), '_blank', 'noopener,noreferrer')
     setError('')
     setSubmitted(true)
