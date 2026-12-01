@@ -100,30 +100,30 @@ export default function Header({ homeHref = '#top', pricingHref = '#pricing' }: 
             </a>
             <div className="utility-icons">
               <a className="utility-icon" href="https://www.avito.ru/favorites" aria-label="Избранное">
-                <img src={navHeart} alt="" width={24} height={24} />
+                <img src={navHeart} alt="" width={28} height={28} />
               </a>
               <a
                 className="utility-icon utility-icon--badge"
                 href="https://www.avito.ru/notifications"
-                aria-label="Уведомления: 4 новых"
+                aria-label="Уведомления: 6 новых"
               >
-                <img src={navBell} alt="" width={24} height={24} />
-                <span className="badge badge--dot">4</span>
+                <img src={navBell} alt="" width={28} height={28} />
+                <span className="badge badge--dot">6</span>
               </a>
               <a
                 className="utility-icon utility-icon--badge"
                 href="https://www.avito.ru/messages"
                 aria-label="Сообщения: 99+ новых"
               >
-                <img src={navChat} alt="" width={24} height={24} />
+                <img src={navChat} alt="" width={28} height={28} />
                 <span className="badge badge--wide">99+</span>
               </a>
               <a className="utility-icon utility-icon--badge" href="https://www.avito.ru/order/cart" aria-label="Корзина">
-                <img src={navCart} alt="" width={24} height={24} />
+                <img src={navCart} alt="" width={28} height={28} />
                 <img className="cart-dot" src={navCartDot} alt="" width={8} height={8} />
               </a>
               <a className="utility-icon utility-icon--profile" href="https://www.avito.ru/profile" aria-label="Профиль">
-                <img src={navUser} alt="" width={24} height={24} />
+                <img src={navUser} alt="" width={28} height={28} />
               </a>
             </div>
           </div>
