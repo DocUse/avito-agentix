@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import aigentMark from '../assets/images/aigent-mark.webp'
-import { telegramLink } from '../config'
 import { buildHash } from '../lib/router'
 import { reachGoal } from '../lib/metrica'
 import { sendLead } from '../lib/leads'
+import LeadSuccessModal from './LeadSuccessModal'
 
 type Props = {
   category: string
@@ -15,6 +15,7 @@ export default function BuildForm({ category, sub }: Props) {
   const [telegram, setTelegram] = useState('')
   const [errors, setErrors] = useState<{ task?: string; telegram?: string }>({})
   const [submitted, setSubmitted] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
   const taskRef = useRef<HTMLTextAreaElement>(null)
   const telegramRef = useRef<HTMLInputElement>(null)
 
@@ -63,7 +64,7 @@ export default function BuildForm({ category, sub }: Props) {
       task: task.trim(),
       telegram: handle,
     })
-    window.open(telegramLink(message), '_blank', 'noopener,noreferrer')
+    setSuccessMessage(message)
     setSubmitted(true)
   }
 
@@ -129,15 +130,15 @@ export default function BuildForm({ category, sub }: Props) {
 
           <button className="flow-submit" type="submit">Оставить заявку</button>
 
-          {submitted && (
-            <p className="flow-success" role="status">
-              Заявка отправлена – открываю Telegram.
-            </p>
-          )}
-
           <p className="flow-form-note">Агент на этапе подготовки к запуску. Заявка не обязывает к покупке.</p>
         </form>
       </main>
+
+      <LeadSuccessModal
+        open={submitted}
+        onClose={() => setSubmitted(false)}
+        telegramMessage={successMessage}
+      />
     </div>
   )
 }

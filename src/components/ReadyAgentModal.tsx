@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
-import { telegramLink } from '../config'
 import { reachGoal } from '../lib/metrica'
 import { sendLead } from '../lib/leads'
+import LeadSuccess from './LeadSuccess'
 
 type Props = {
   open: boolean
@@ -13,6 +13,7 @@ export default function ReadyAgentModal({ open, onClose }: Props) {
   const [telegram, setTelegram] = useState('')
   const [error, setError] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -48,13 +49,12 @@ export default function ReadyAgentModal({ open, onClose }: Props) {
     }
 
     const normalized = handle.startsWith('@') ? handle : `@${handle}`
-    const message = `Здравствуйте! Хочу подключить готового агента AIgent.\nМой Telegram: ${normalized}`
     reachGoal('ready_agent_submit')
     sendLead({
       type: 'ready',
       telegram: normalized,
     })
-    window.open(telegramLink(message), '_blank', 'noopener,noreferrer')
+    setSuccessMessage(`Здравствуйте! Оставил заявку на готового агента AIgent.\nМой Telegram: ${normalized}`)
     setError('')
     setSubmitted(true)
   }
@@ -70,37 +70,42 @@ export default function ReadyAgentModal({ open, onClose }: Props) {
           </svg>
         </button>
 
-        <h2 id="ready-modal-title">Готовый ИИ-агент</h2>
-        <p className="ready-modal-desc">
-          Помощник авитолога в Telegram. Планируемые возможности: публикация и редактирование объявлений, сбор
-          аналитики и отчёты.
-        </p>
+        {submitted ? (
+          <LeadSuccess telegramMessage={successMessage} titleId="ready-modal-title" />
+        ) : (
+          <>
+            <h2 id="ready-modal-title">Готовый ИИ-агент</h2>
+            <p className="ready-modal-desc">
+              Помощник авитолога в Telegram. Планируемые возможности: публикация и редактирование объявлений, сбор
+              аналитики и отчёты.
+            </p>
 
-        <form onSubmit={submit} noValidate>
-          <label className="ready-modal-label" htmlFor="ready-telegram">Ваш Telegram для связи</label>
-          <input
-            ref={inputRef}
-            id="ready-telegram"
-            className={`ready-modal-input${error ? ' is-invalid' : ''}`}
-            type="text"
-            placeholder="@username"
-            value={telegram}
-            onChange={(event) => {
-              setTelegram(event.target.value)
-              if (error) setError('')
-              if (submitted) setSubmitted(false)
-            }}
-            aria-invalid={Boolean(error)}
-            aria-describedby={error ? 'ready-telegram-error' : undefined}
-          />
-          {error && <p className="ready-modal-error" id="ready-telegram-error">{error}</p>}
+            <form onSubmit={submit} noValidate>
+              <label className="ready-modal-label" htmlFor="ready-telegram">Ваш Telegram для связи</label>
+              <input
+                ref={inputRef}
+                id="ready-telegram"
+                className={`ready-modal-input${error ? ' is-invalid' : ''}`}
+                type="text"
+                placeholder="@username"
+                value={telegram}
+                onChange={(event) => {
+                  setTelegram(event.target.value)
+                  if (error) setError('')
+                }}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? 'ready-telegram-error' : undefined}
+              />
+              {error && <p className="ready-modal-error" id="ready-telegram-error">{error}</p>}
 
-          <button className="btn btn-primary ready-modal-submit" type="submit">Оставить заявку</button>
-        </form>
+              <button className="btn btn-primary ready-modal-submit" type="submit">Оставить заявку</button>
+            </form>
 
-        <p className="ready-modal-note" role="status">
-          {submitted ? 'Заявка отправлена – открываю Telegram.' : 'Агент на этапе подготовки к запуску. Свяжемся с вами в Telegram.'}
-        </p>
+            <p className="ready-modal-note">
+              Агент на этапе подготовки к запуску. Свяжемся с вами в Telegram.
+            </p>
+          </>
+        )}
       </div>
     </div>,
     document.body,

@@ -4,7 +4,7 @@
  */
 export const SITE = {
   name: 'AIgent',
-  telegramUrl: 'https://t.me/avito_agentix',
+  telegramUrl: 'https://t.me/avito_aigent',
   email: 'skeepowski@gmail.com',
   // Google Apps Script Web App: принимает POST и пишет заявку в Google Таблицу.
   leadsWebhookUrl:

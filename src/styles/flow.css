@@ -378,6 +378,38 @@
   color: #171717;
 }
 
+/* Lead success */
+
+.lead-success {
+  padding: 10px 0 4px;
+  text-align: center;
+}
+
+.lead-success-badge {
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 18px;
+  color: #229ed9;
+}
+
+.ready-modal .lead-success-title {
+  padding-right: 0;
+}
+
+.lead-success-text {
+  max-width: 380px;
+  margin: 16px auto 0;
+  color: #62696f;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.lead-success-btn {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 24px;
+}
+
 /* Motion video */
 
 .motion-carousel {
