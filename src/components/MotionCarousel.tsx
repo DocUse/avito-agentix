@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 
-const stops = [0, 10.4, 25.4]
+const stops = [0, 10.4, 18.6, 57.8, 64.8]
 
 export default function MotionCarousel() {
   const videoRef = useRef<HTMLVideoElement>(null)
