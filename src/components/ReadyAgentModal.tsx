@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { telegramLink } from '../config'
 import { reachGoal } from '../lib/metrica'
+import { sendLead } from '../lib/leads'
 
 type Props = {
   open: boolean
@@ -49,6 +50,10 @@ export default function ReadyAgentModal({ open, onClose }: Props) {
     const normalized = handle.startsWith('@') ? handle : `@${handle}`
     const message = `Здравствуйте! Хочу подключить готового агента AIgent.\nМой Telegram: ${normalized}`
     reachGoal('ready_agent_submit')
+    sendLead({
+      type: 'ready',
+      telegram: normalized,
+    })
     window.open(telegramLink(message), '_blank', 'noopener,noreferrer')
     setError('')
     setSubmitted(true)
@@ -94,7 +99,7 @@ export default function ReadyAgentModal({ open, onClose }: Props) {
         </form>
 
         <p className="ready-modal-note" role="status">
-          {submitted ? 'Заявка сформирована – открываю Telegram.' : 'Агент на этапе подготовки к запуску. Свяжемся с вами в Telegram.'}
+          {submitted ? 'Заявка отправлена – открываю Telegram.' : 'Агент на этапе подготовки к запуску. Свяжемся с вами в Telegram.'}
         </p>
       </div>
     </div>,

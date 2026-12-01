@@ -3,6 +3,7 @@ import aigentMark from '../assets/images/aigent-mark.webp'
 import { telegramLink } from '../config'
 import { buildHash } from '../lib/router'
 import { reachGoal } from '../lib/metrica'
+import { sendLead } from '../lib/leads'
 
 type Props = {
   category: string
@@ -55,6 +56,13 @@ export default function BuildForm({ category, sub }: Props) {
     ].join('\n')
 
     reachGoal('custom_agent_submit')
+    sendLead({
+      type: 'custom',
+      category,
+      subcategory: sub,
+      task: task.trim(),
+      telegram: handle,
+    })
     window.open(telegramLink(message), '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }
@@ -123,7 +131,7 @@ export default function BuildForm({ category, sub }: Props) {
 
           {submitted && (
             <p className="flow-success" role="status">
-              Заявка сформирована – открываю Telegram.
+              Заявка отправлена – открываю Telegram.
             </p>
           )}
 

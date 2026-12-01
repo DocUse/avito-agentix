@@ -6,6 +6,9 @@ export const SITE = {
   name: 'AIgent',
   telegramUrl: 'https://t.me/avito_agentix',
   email: 'skeepowski@gmail.com',
+  // Google Apps Script Web App: принимает POST и пишет заявку в Google Таблицу.
+  leadsWebhookUrl:
+    'https://script.google.com/macros/s/AKfycbwQhNgQdGaEST9aqlZeA0V95SZo2jviJXOVFea2DFI_ZJWYpa5c7ygjJZqpmwR925LQrw/exec',
 } as const
 
 export function telegramLink(message?: string) {
