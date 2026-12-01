@@ -23,10 +23,9 @@ export default function Report() {
             <div className="report-card-head">
               <div>
                 <h3>AIgent</h3>
-                <p>Пример отчёта · Telegram</p>
               </div>
               <span className="report-card-icon" aria-hidden="true">
-                <TelegramIcon width={22} height={22} />
+                <TelegramIcon width={40} height={40} />
               </span>
             </div>
 
@@ -51,7 +50,6 @@ export default function Report() {
               </div>
 
               <p>Подготовлены рекомендации по исправлению ошибок.</p>
-              <span className="report-fake">Условные данные</span>
             </div>
           </div>
         </div>
